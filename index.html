@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portofolio — Reval Fillah Shahada</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-main: #0a0a0d;
+      --bg-card: #15151c;
+      --bg-card-inner: #1c1c26;
+      --pink-primary: #ff2a85;
+      --pink-soft: #ff85b3;
+      --pink-muted: rgba(255, 42, 133, 0.16);
+      --text-main: #f4f4f6;
+      --text-muted: #9a9aa8;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-pink: rgba(255, 42, 133, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      background-image: 
+        radial-gradient(circle at 85% 12%, rgba(255, 42, 133, 0.12), transparent 32%),
+        linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+      background-size: 100% 100%, 40px 40px, 40px 40px;
+      color: var(--text-main);
+      font-family: 'DM Sans', sans-serif;
+      line-height: 1.6;
+      padding: 40px 20px;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 36px;
+    }
+
+    /* TOP SECTION */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.4fr 0.85fr;
+      gap: 40px;
+      align-items: center;
+      position: relative;
+    }
+
+    .badge-about {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(90deg, var(--pink-primary), #b8145a);
+      color: #fff;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 1.5rem;
+      padding: 10px 28px;
+      border-radius: 999px;
+      margin-bottom: 24px;
+      letter-spacing: -0.02em;
+      box-shadow: 0 8px 24px rgba(255, 42, 133, 0.25);
+    }
+
+    .badge-about::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      background: #fff;
+      border-radius: 50%;
+    }
+
+    .bio p {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+      margin-bottom: 14px;
+      max-width: 560px;
+    }
+
+    .bio strong {
+      color: var(--text-main);
+      font-weight: 600;
+    }
+
+    .contact-block {
+      margin-top: 28px;
+    }
+
+    .contact-block h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.15rem;
+      margin-bottom: 14px;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .contact-block h3::after {
+      content: "";
+      height: 2px;
+      width: 36px;
+      background: var(--pink-primary);
+      display: inline-block;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px 18px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-subtle);
+      padding: 8px 12px;
+      border-radius: 10px;
+      transition: border-color 0.2s, color 0.2s;
+      text-decoration: none;
+    }
+
+    .contact-item:hover {
+      border-color: var(--border-pink);
+      color: var(--text-main);
+    }
+
+    .contact-icon {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--pink-muted);
+      color: var(--pink-primary);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    /* PHOTO FRAME */
+    .photo-wrapper {
+      display: flex;
+      justify-content: center;
+      position: relative;
+    }
+
+    .photo-frame {
+      width: 260px;
+      height: 330px;
+      border-radius: 130px 130px 36px 36px;
+      padding: 6px;
+      background: linear-gradient(160deg, var(--pink-primary), #3a0d22 70%);
+      position: relative;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), 0 0 35px rgba(255, 42, 133, 0.18);
+    }
+
+    .photo-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 124px 124px 30px 30px;
+      overflow: hidden;
+      background: #1a1a22;
+      position: relative;
+    }
+
+    .photo-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: contrast(1.05) saturate(0.95);
+    }
+
+    .photo-tag {
+      position: absolute;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(10, 10, 13, 0.82);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border-pink);
+      color: var(--pink-soft);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      padding: 5px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* MAIN BENTO CARD */
+    .bento-card {
+      background: linear-gradient(145deg, #1b1318 0%, #15151d 45%, #121218 100%);
+      border: 1px solid var(--border-pink);
+      border-radius: 40px;
+      padding: 40px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+
+    /* Ornamen garis tipis khas tech */
+    .bento-card::before {
+      content: "";
+      position: absolute;
+      top: -80px;
+      right: -80px;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 42, 133, 0.16), transparent 70%);
+      pointer-events: none;
+    }
+
+    .bento-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 36px 48px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .section-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.15rem;
+      font-style: italic;
+      color: #fff;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-title::before {
+      content: "";
+      width: 6px;
+      height: 18px;
+      background: var(--pink-primary);
+      border-radius: 3px;
+      display: inline-block;
+    }
+
+    /* EDUCATION */
+    .edu-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .edu-header h4 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .edu-year {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--pink-soft);
+      border: 1px solid var(--border-pink);
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--pink-muted);
+    }
+
+    .edu-major {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    /* TECHNICAL SKILL */
+    .tools-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .tool-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-card-inner);
+      border: 1px solid var(--border-subtle);
+      padding: 7px 13px;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text-main);
+    }
+
+    .tool-badge span.dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--pink-primary);
+      display: inline-block;
+    }
+
+    .prog-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .prog-item {
+      font-size: 0.86rem;
+    }
+
+    .prog-top {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 5px;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .prog-top span:last-child {
+      color: var(--pink-soft);
+    }
+
+    .prog-bar {
+      height: 7px;
+      background: rgba(255, 255, 255, 0.07);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .prog-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--pink-primary), var(--pink-soft));
+    }
+
+    /* SOFT SKILL & SKILL SET LISTS */
+    .two-col-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px 16px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .two-col-list li {
+      list-style: none;
+      padding-left: 14px;
+      position: relative;
+    }
+
+    .two-col-list li::before {
+      content: "▹";
+      position: absolute;
+      left: 0;
+      color: var(--pink-primary);
+    }
+
+    .pill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill {
+      font-size: 0.82rem;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+    }
+
+    /* LANGUAGE */
+    .lang-item {
+      margin-bottom: 12px;
+    }
+
+    .lang-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      margin-bottom: 5px;
+    }
+
+    .lang-top span:last-child {
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--pink-soft);
+    }
+
+    /* ACADEMIC PROJECTS */
+    .projects-section {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .projects-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .projects-header h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.4rem;
+      color: #fff;
+    }
+
+    .projects-header span {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      color: var(--pink-soft);
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .project-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 22px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-pink);
+    }
+
+    .project-sem {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      color: var(--pink-soft);
+      background: var(--pink-muted);
+      border: 1px solid var(--border-pink);
+      padding: 3px 10px;
+      border-radius: 999px;
+      width: fit-content;
+    }
+
+    .project-card h4 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.02rem;
+      color: var(--text-main);
+      margin-top: 6px;
+    }
+
+    .project-card p {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    .project-tech {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      color: #d6d6e0;
+      padding-top: 10px;
+      border-top: 1px dashed rgba(255, 255, 255, 0.1);
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 860px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+      .photo-wrapper {
+        order: -1;
+      }
+      .bento-grid {
+        grid-template-columns: 1fr;
+      }
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+      .bento-card {
+        padding: 26px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <!-- HERO / ABOUT ME -->
+    <section class="hero">
+      <div class="hero-left">
+        <div class="badge-about">Tentang Saya</div>
+        <div class="bio">
+          <p>
+            Hai, nama saya <strong>Reval Fillah Shahada</strong>. Seorang mahasiswa Ilmu Komputer dengan ketertarikan pada pengembangan perangkat lunak, UI/UX, dan teknologi AI.
+          </p>
+          <p>
+            Saya pernah mengambil <em>gap year</em> dengan bekerja di bidang percetakan dan fotokopi. Pengalaman tersebut membentuk ketelitian saya terhadap detail, manajemen waktu, serta kemampuan komunikasi langsung dengan pelanggan.
+          </p>
+          <p>
+            <strong>Tujuan saya:</strong> Mengasah kemampuan teknis dan desain melalui berbagai proyek akademik maupun kolaborasi nyata, serta memberikan kontribusi yang solutif di bidang teknologi.
+          </p>
+        </div>
+
+        <div class="contact-block">
+          <h3>Kontak</h3>
+          <div class="contact-grid">
+            <a href="mailto:fillahreval098@gmail.com" class="contact-item">
+              <span class="contact-icon">@</span>
+              <span>fillahreval098@gmail.com</span>
+            </a>
+            <a href="https://wa.me/6285709649063" target="_blank" rel="noopener" class="contact-item">
+              <span class="contact-icon">WA</span>
+              <span>0857-0964-9063</span>
+            </a>
+            <div class="contact-item">
+              <span class="contact-icon">GH</span>
+              <span>https://github.com/fillahrevalsh</span>
+            </div>
+            <div class="contact-item">
+              <span class="contact-icon">ID</span>
+              <span>Indonesia</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FOTO PROFIL -->
+      <div class="photo-wrapper">
+        <div class="photo-frame">
+          <div class="photo-inner">
+            <!-- Taruh file foto di folder yang sama dengan nama foto-profil.jpg -->
+            <img 
+              src="foto-profil.png" 
+              alt="Foto Profil Reval Fillah Shahada"
+              onerror="this.onerror=null; this.src='https://placehold.co/260x330/1a1a22/ff2a85?text=Foto+Profil';"
+            />
+            <div class="photo-tag">Ilmu Komputer</div>
+          </div>
+        </div>
+      </div>
+
+    <!-- BENTO CARD UTAMA -->
+    <section class="bento-card">
+      <div class="bento-grid">
+        <!-- KIRI ATAS: EDUCATION -->
+        <div>
+          <h3 class="section-title">Pendidikan</h3>
+          <div class="edu-header">
+            <h4>Universitas Lampung</h4>
+            <span class="edu-year">2025 — Sekarang</span>
+          </div>
+          <p class="edu-major">S1 Ilmu Komputer</p>
+        </div>
+
+        <!-- KANAN ATAS: SOFT SKILL -->
+        <div>
+          <h3 class="section-title">Soft Skill</h3>
+          <ul class="two-col-list">
+            <li>Teamwork</li>
+            <li>Komunikasi</li>
+            <li>Berpikir Kritis</li>
+            <li>Manajemen Waktu</li>
+          </ul>
+        </div>
+
+        <!-- KIRI TENGAH: TECHNICAL SKILL -->
+        <div>
+          <h3 class="section-title">Keahlian Teknis</h3>
+          <div class="tools-row">
+            <div class="tool-badge"><span class="dot"></span> Microsoft Excel</div>
+            <div class="tool-badge"><span class="dot"></span> VS Code</div>
+          </div>
+
+          <div class="prog-list">
+            <div class="prog-item">
+              <div class="prog-top">
+                <span>C++</span>
+                <span>70%</span>
+              </div>
+              <div class="prog-bar">
+                <div class="prog-fill" style="width: 70%"></div>
+              </div>
+            </div>
+            <div class="prog-item">
+              <div class="prog-top">
+                <span>Java</span>
+                <span>65%</span>
+              </div>
+              <div class="prog-bar">
+                <div class="prog-fill" style="width: 65%"></div>
+              </div>
+            </div>
+            <div class="prog-item">
+              <div class="prog-top">
+                <span>Python</span>
+                <span>60%</span>
+              </div>
+              <div class="prog-bar">
+                <div class="prog-fill" style="width: 60%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- KANAN TENGAH: SKILL SET -->
+        <div>
+          <h3 class="section-title">Skill Set</h3>
+          <ul class="two-col-list">
+            <li>UI/UX Design</li>
+            <li>Prototyping</li>
+            <li>Wireframing</li>
+            <li>Spreadsheet & Data Processing</li>
+            <li>Document & Print Preparation</li>
+            <li>Basic Database</li>
+          </ul>
+        </div>
+
+        <!-- KIRI BAWAH: INTEREST -->
+        <div>
+          <h3 class="section-title">Minat</h3>
+          <div class="pill-list">
+            <span class="pill">Technology</span>
+            <span class="pill">AI</span>
+          </div>
+        </div>
+
+        <!-- KANAN BAWAH: LANGUAGE -->
+        <div>
+          <h3 class="section-title">Bahasa</h3>
+          <div class="lang-item">
+            <div class="lang-top">
+              <span>Indonesia</span>
+              <span>100%</span>
+            </div>
+            <div class="prog-bar">
+              <div class="prog-fill" style="width: 100%"></div>
+            </div>
+          </div>
+          <div class="lang-item">
+            <div class="lang-top">
+              <span>Inggris</span>
+              <span>60%</span>
+            </div>
+            <div class="prog-bar">
+              <div class="prog-fill" style="width: 60%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROYEK AKADEMIK -->
+    <section class="projects-section">
+      <div class="projects-header">
+        <h2>Proyek Akademik</h2>
+        <span>// output semester 1 — 3</span>
+      </div>
+
+      <div class="projects-grid">
+        <article class="project-card">
+          <div>
+            <div class="project-sem">Semester 1</div>
+            <h4>Game Sederhana Berbasis C++</h4>
+            <p>Pembuatan game sederhana menggunakan bahasa C++ untuk melatih logika dasar pemrograman, alur kontrol, dan struktur data.</p>
+          </div>
+          <div class="project-tech">C++ • Logika Dasar</div>
+        </article>
+
+        <article class="project-card">
+          <div>
+            <div class="project-sem">Semester 2</div>
+            <h4>Basis Data Relasional & Desain Figma</h4>
+            <p>Perancangan basis data sistem manajemen dengan relasi One-to-Many serta pembuatan desain antarmuka pengguna menggunakan Figma.</p>
+          </div>
+          <div class="project-tech">Database • One-to-Many • Figma</div>
+        </article>
+
+        <article class="project-card">
+          <div>
+            <div class="project-sem">Semester 3</div>
+            <h4>Sistem Penjualan Ayam Geprek (Java)</h4>
+            <p>Pengembangan sistem penjualan dan transaksi menggunakan bahasa Java dengan penerapan konsep pemrograman berorientasi objek.</p>
+          </div>
+          <div class="project-tech">Java • Sistem Penjualan</div>
+        </article>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
